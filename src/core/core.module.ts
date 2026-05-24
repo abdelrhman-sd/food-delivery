@@ -4,10 +4,9 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { Module } from '@nestjs/common';
 import { HttpExceptionFilter } from '@common/filters/http-exception.filter';
 import { ConfigModule } from '@nestjs/config';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { TypeOrmModuleConfigFactory } from '@common/factories/typeorm-module-options.factory';
 import { CacheModuleOptionsFactory } from '@common/factories/cache-module-options.factory';
 import TransformResponseInterceptor from '@common/interceptors/transform-response.interceptor';
+import { PrismaModule } from 'prisma/prisma.module';
 
 @Module({
 
@@ -22,10 +21,8 @@ import TransformResponseInterceptor from '@common/interceptors/transform-respons
       useClass: CacheModuleOptionsFactory
     }),
 
-    // DB Connection via TypeORM
-    TypeOrmModule.forRootAsync({
-      useClass: TypeOrmModuleConfigFactory
-    })
+    // DB Connection via Prims
+    PrismaModule
   ],
 
   providers: [
